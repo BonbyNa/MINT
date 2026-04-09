@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINT - 사회인지평가</title>
+    <!-- 폰트 로드: Pretendard -->
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <!-- 아이콘 로드: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 커스텀 스타일 -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 1. Front Page -->
+        <div id="page-front" class="page active">
+            <button class="btn-exit" id="btnExit">EXIT</button>
+            <div class="front-content">
+                <header class="title-header">
+                    <h1 class="main-title">MINT</h1>
+                    <h2 class="sub-title">민트 마음이론 검사</h2>
+                </header>
+                <div class="card-container">
+                    <div class="test-card">
+                        <div class="icon-circle"><i class="fa-solid fa-gear"></i></div>
+                        <h3>M</h3>
+                        <p>Metaphor</p>
+                    </div>
+                    <div class="test-card">
+                        <div class="icon-circle"><i class="fa-solid fa-masks-theater"></i></div>
+                        <h3>I</h3>
+                        <p>Irony</p>
+                    </div>
+                    <div class="test-card">
+                        <div class="icon-circle"><i class="fa-solid fa-users"></i></div>
+                        <h3>N</h3>
+                        <p>Social Norm</p>
+                    </div>
+                    <div class="test-card">
+                        <div class="icon-circle"><i class="fa-solid fa-brain"></i></div>
+                        <h3>T</h3>
+                        <p>Theory of Mind</p>
+                    </div>
+                </div>
+                <button class="btn-start" id="btnStartFront">시 작</button>
+            </div>
+        </div>
+
+        <!-- 2. 대상자 정보입력 Page -->
+        <div id="page-info" class="page hidden">
+            <div class="placeholder-content">
+                <h2>대상자 정보입력 Page</h2>
+                <p>(추후 구현될 예정입니다)</p>
+                <button class="btn-start" onclick="navigateTo('page-front')" style="margin-top: 30px; font-size: 1.2rem; padding: 12px 40px;">돌아가기</button>
+            </div>
+        </div>
+
+        <!-- 3. 검사안내 Page -->
+        <div id="page-intro" class="page hidden"></div>
+        <!-- 4. 검사 Page -->
+        <div id="page-test" class="page hidden"></div>
+        <!-- 5. 종료 Page -->
+        <div id="page-end" class="page hidden"></div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

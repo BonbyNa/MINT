@@ -1,0 +1,301 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css');
+
+:root {
+  --bg-color: #f0f4f8; 
+  --mint-gradient: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  --mint-green: #2e7d32;
+  --text-main: #1f2937;
+  --text-sub: #6b7280;
+  --white: #ffffff;
+  --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+/* 감각적인 모션 배경 요소를 위한 데코레이션 */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+.shape1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(76, 175, 80, 0.2); /* Soft Green */
+  top: -100px;
+  left: -100px;
+}
+
+.shape2 {
+  width: 600px;
+  height: 600px;
+  background: rgba(41, 121, 255, 0.15); /* Soft Blue */
+  bottom: -150px;
+  right: -50px;
+  animation-duration: 25s;
+}
+
+.shape3 {
+  width: 400px;
+  height: 400px;
+  background: rgba(156, 39, 176, 0.1); /* Soft Purple */
+  top: 40%;
+  left: 30%;
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -50px) scale(1.05); }
+  100% { transform: translate(-40px, 20px) scale(0.95); }
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(20px) scale(0.98);
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.page.hidden {
+  display: none;
+}
+
+/* Glassmorphism EXIT 버튼 */
+.btn-exit {
+  position: absolute;
+  top: 40px;
+  right: 50px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #4b5563;
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 30px; /* 부드러운 Pill 형태 */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+
+.btn-exit:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: #111827;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.front-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  z-index: 10;
+}
+
+/* 그라데이션이 적용된 타이틀 */
+.title-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 60px;
+  gap: 16px;
+}
+
+.main-title {
+  font-size: 5.5rem;
+  font-weight: 900;
+  background: var(--mint-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  letter-spacing: 0.08em;
+  filter: drop-shadow(0px 4px 8px rgba(46, 125, 50, 0.2));
+}
+
+.sub-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism 카드 컨테이너 */
+.card-container {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 80px;
+}
+
+.test-card {
+  width: 180px;
+  height: 270px;
+  /* Glassmorphism 효과 */
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 20px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* 통통 튀는 탄성 */
+}
+
+.test-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(46, 125, 50, 0.15);
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+/* 그라데이션 다크 글로우 아이콘 브라운 */
+.icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--mint-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 18px rgba(46, 125, 50, 0.35);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.test-card:hover .icon-circle {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* 화이트 프리미엄 아이콘 */
+.icon-circle i {
+  color: var(--white);
+  font-size: 34px; 
+}
+
+.test-card h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 12px 0;
+}
+
+.test-card p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin: 0;
+  text-align: center;
+}
+
+/* Pill 모양을 한 시작 버튼과 Shine 애니메이션 */
+.btn-start {
+  background: var(--mint-gradient);
+  color: var(--white);
+  border: none;
+  font-family: inherit;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.3em; 
+  padding: 18px 90px;
+  border-radius: 50px; /* 완벽한 알약 형태 */
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(46, 125, 50, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden; /* Shine 이펙트 안넘치게 */
+}
+
+/* 호버 시 Shine(빛이 스쳐가는) 이펙트 */
+.btn-start::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  transition: all 0.6s ease;
+}
+
+.btn-start:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(46, 125, 50, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.btn-start:hover::after {
+  left: 200%;
+  transition: all 0.6s ease;
+}
+
+.btn-start:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.4);
+}
+
+/* 임시 페이지 */
+.placeholder-content {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  padding: 60px 80px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+}
+
+.placeholder-content h2 {
+  font-size: 2.2rem;
+  color: var(--mint-green);
+  margin-bottom: 12px;
+}
+
+.placeholder-content p {
+  color: var(--text-sub);
+  font-size: 1.1rem;
+}
